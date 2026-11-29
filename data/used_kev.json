@@ -1609,6 +1609,11 @@
       "cve_id": "CVE-2025-8110",
       "drafted_at": "2026-11-28",
       "path": "threat-intel/kev/CVE-2025-8110.md"
+    },
+    {
+      "cve_id": "CVE-2009-0556",
+      "drafted_at": "2026-11-29",
+      "path": "threat-intel/kev/CVE-2009-0556.md"
     }
   ]
 }
