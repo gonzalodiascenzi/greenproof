@@ -1674,6 +1674,11 @@
       "cve_id": "CVE-2025-43529",
       "drafted_at": "2026-12-01",
       "path": "threat-intel/kev/CVE-2025-43529.md"
+    },
+    {
+      "cve_id": "CVE-2018-4063",
+      "drafted_at": "2026-12-01",
+      "path": "threat-intel/kev/CVE-2018-4063.md"
     }
   ]
 }
