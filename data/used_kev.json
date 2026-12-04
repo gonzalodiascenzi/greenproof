@@ -1739,6 +1739,11 @@
       "cve_id": "CVE-2021-26829",
       "drafted_at": "2026-12-04",
       "path": "threat-intel/kev/CVE-2021-26829.md"
+    },
+    {
+      "cve_id": "CVE-2025-61757",
+      "drafted_at": "2026-12-04",
+      "path": "threat-intel/kev/CVE-2025-61757.md"
     }
   ]
 }
