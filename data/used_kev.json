@@ -1744,6 +1744,11 @@
       "cve_id": "CVE-2025-61757",
       "drafted_at": "2026-12-04",
       "path": "threat-intel/kev/CVE-2025-61757.md"
+    },
+    {
+      "cve_id": "CVE-2025-13223",
+      "drafted_at": "2026-12-04",
+      "path": "threat-intel/kev/CVE-2025-13223.md"
     }
   ]
 }
