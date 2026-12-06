@@ -1799,6 +1799,11 @@
       "cve_id": "CVE-2025-48703",
       "drafted_at": "2026-12-06",
       "path": "threat-intel/kev/CVE-2025-48703.md"
+    },
+    {
+      "cve_id": "CVE-2025-11371",
+      "drafted_at": "2026-12-06",
+      "path": "threat-intel/kev/CVE-2025-11371.md"
     }
   ]
 }
