@@ -104,6 +104,9 @@ def find_fresh_cve(used_ids, api_key=None):
     }
 
 
+RETRYABLE_5XX = (500, 502, 503, 504)
+
+
 def fetch_from_nvd(cve_id, api_key=None, retries=3):
     url = f"{NVD_ENDPOINT}?cveId={cve_id}"
     headers = {"User-Agent": "greenproof/0.1 (+https://github.com/)"}
@@ -118,8 +121,13 @@ def fetch_from_nvd(cve_id, api_key=None, retries=3):
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             last_err = e
-            if e.code == 429:
-                time.sleep(6 * (attempt + 1))
+            # 429 (límite de pedidos) y 5xx (la NVD caída un rato) son pasajeros:
+            # se reintenta; cualquier otro código es un error real
+            if e.code == 429 or e.code in RETRYABLE_5XX:
+                wait = 6 * (attempt + 1)
+                print(f"Aviso: la NVD respondió {e.code} para {cve_id}; "
+                      f"reintento {attempt + 1} de {retries} en {wait}s.", file=sys.stderr)
+                time.sleep(wait)
                 continue
             raise
         except urllib.error.URLError as e:
