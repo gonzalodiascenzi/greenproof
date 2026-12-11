@@ -214,7 +214,12 @@ def main():
         sys.exit(3)
 
     print(f"Próximo CVE: {item['id']} ({item.get('known_as') or 'sin apodo'})")
-    nvd_response = fetch_from_nvd(item["id"], api_key=api_key)
+    try:
+        nvd_response = fetch_from_nvd(item["id"], api_key=api_key)
+    except (urllib.error.HTTPError, RuntimeError) as e:
+        # sin traceback: una línea que diga qué CVE y qué respondió la NVD
+        print(f"No se pudo traer {item['id']} de la NVD: {e}", file=sys.stderr)
+        sys.exit(1)
     data = normalize(nvd_response, item)
     if data is None:
         print(f"La NVD no devolvió datos para {item['id']}.")
